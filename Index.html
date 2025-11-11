@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Your Special Day</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a2a;
+            color: #ffffff;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0c1445 0%, #1a237e 50%, #283593 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-content h2 {
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid #ffffff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Main Container */
+        #main-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Constellation Background */
+        .constellation-background, .wishes-background, .gift-background, .poem-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0c1445 0%, #1a237e 100%);
+            overflow: hidden;
+        }
+
+        .constellation-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px);
+            background-size: 550px 550px, 350px 350px;
+            background-position: 0 0, 40px 60px;
+            opacity: 0.3;
+        }
+
+        /* Stars */
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .star {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle, #fff 30%, #ffeb3b 70%, transparent 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 0 20px rgba(255, 235, 59, 0.6),
+                0 0 40px rgba(255, 235, 59, 0.3),
+                0 0 60px rgba(255, 235, 59, 0.1);
+            animation: twinkle 3s infinite alternate;
+            z-index: 5;
+        }
+
+        .star:hover {
+            transform: scale(2);
+            box-shadow: 
+                0 0 30px rgba(255, 235, 59, 0.8),
+                0 0 60px rgba(255, 235, 59, 0.4),
+                0 0 90px rgba(255, 235, 59, 0.2);
+            z-index: 6;
+        }
+
+        .star.discovered {
+            animation: none;
+            opacity: 0.5;
+            cursor: default;
+            transform: scale(1);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Header Message */
+        .header-message {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 2;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .header-message h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-bottom: 0.3rem;
+        }
+
+        .instruction {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            font-style: italic;
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            z-index: 3;
+        }
+
+        .auto-progress-message {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(76, 175, 80, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            animation: pulse 2s infinite;
+            z-index: 3;
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .close-btn:hover {
+            opacity: 1;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #ffeb3b;
+        }
+
+        .modal-content p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .bible-verse {
+            font-style: italic;
+            color: #90caf9;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .modal-actions {
+            margin-top: 1.5rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ffeb3b 0%, #fbc02d 100%);
+            color: #1a237e;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            pointer-events: auto;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(251, 192, 45, 0.3);
+        }
+
+        /* Wishes Constellation */
+        .wishes-header {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 2;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .wishes-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+        }
+
+        .wishes-container {
+            position: absolute;
+            top: 25%;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .wish-star {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #ff9800 0%, #ff5722 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(255, 152, 0, 0.6);
+            animation: float 4s infinite ease-in-out;
+            z-index: 5;
+        }
+
+        .wish-star:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .wish-star.revealed {
+            background: radial-gradient(circle, #4caf50 0%, #2e7d32 100%);
+            box-shadow: 0 0 30px rgba(76, 175, 80, 0.6);
+            cursor: default;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .wish-content .wish-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .wish-content p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            font-style: italic;
+            color: #ffeb3b;
+        }
+
+        /* Poem Section */
+        .poem-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            z-index: 10;
+            padding: 2rem;
+        }
+
+        .poem-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #ffeb3b;
+            font-weight: 300;
+        }
+
+        .poem-stanza {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .poem-line {
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeInLine 1s ease forwards;
+        }
+
+        @keyframes fadeInLine {
+            to { opacity: 1; }
+        }
+
+        /* Gift Reveal */
+        .gift-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .gift-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+
+        .gift-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .gift-description {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .gift-description h3 {
+            color: #ffeb3b;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .delivery-info {
+            background: rgba(255, 235, 59, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #ffeb3b;
+        }
+
+        .final-message {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .signature {
+            font-style: italic;
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        .final-blessing {
+            background: rgba(144, 202, 249, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #90caf9;
+        }
+
+        .wishes-progress {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            z-index: 3;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-message h1 {
+                font-size: 2rem;
+            }
+            
+            .header-message {
+                top: 8%;
+            }
+            
+            .wish-star {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .modal-content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .poem-content {
+                padding: 1rem;
+            }
+            
+            .poem-title {
+                font-size: 1.5rem;
+            }
+            
+            .poem-stanza {
+                font-size: 1rem;
+            }
+            
+            .wishes-header {
+                top: 8%;
+            }
+            
+            .wishes-container {
+                top: 22%;
+            }
+        }
+    </style>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="stars"></div>
+            <h2>Preparing something special...</h2>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Main Experience -->
+    <div id="main-container" class="hidden">
+        <!-- Phase 1: Quality Constellation -->
+        <div id="quality-constellation" class="screen active">
+            <div class="constellation-background"></div>
+            <div class="stars-container" id="stars-container"></div>
+            
+            <div class="header-message">
+                <h1>Happy Birthday, Sophia</h1>
+                <p class="subtitle">A constellation of the qualities that make you special</p>
+                <p class="instruction">Click on the stars to discover</p>
+            </div>
+
+            <div class="progress-indicator">
+                <span id="progress-text">0/12 qualities discovered</span>
+            </div>
+
+            <div id="quality-completion" class="auto-progress-message hidden">
+                <p>✨ All qualities discovered! Moving to wishes...</p>
+            </div>
+        </div>
+
+        <!-- Quality Reveal Modal -->
+        <div id="quality-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3 id="quality-title"></h3>
+                <p id="quality-description"></p>
+                <div class="modal-actions">
+                    <button id="next-quality">Discover Another Star</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 2: Wishes Constellation -->
+        <div id="wishes-constellation" class="screen hidden">
+            <div class="wishes-background"></div>
+            <div class="wishes-header">
+                <h2>Birthday Wishes for You</h2>
+                <p>Each shooting star carries a special wish and blessing</p>
+            </div>
+            <div class="wishes-container" id="wishes-container"></div>
+            <div class="wishes-progress">
+                <span id="wishes-count">0/6 wishes revealed</span>
+            </div>
+
+            <div id="wishes-completion" class="auto-progress-message hidden">
+                <p>🌟 All wishes revealed! Moving to the foundation...</p>
+            </div>
+        </div>
+
+        <!-- Wish Reveal Modal -->
+        <div id="wish-modal" class="modal hidden">
+            <div class="modal-content wish-content">
+                <span class="close-btn wish-close">&times;</span>
+                <div class="wish-icon">✨</div>
+                <p id="wish-text"></p>
+                <p class="bible-verse" id="wish-verse"></p>
+                <button id="next-wish">Make Another Wish</button>
+            </div>
+        </div>
+
+        <!-- Phase 3: Poem Reveal -->
+        <div id="poem-reveal" class="screen hidden">
+            <div class="poem-background"></div>
+            <div class="poem-content">
+                <h2 class="poem-title">The Unspoken Foundation</h2>
+                <div class="poem-stanza" id="poem-stanza-1"></div>
+                <div class="poem-stanza" id="poem-stanza-2"></div>
+                <div class="poem-stanza" id="poem-stanza-3"></div>
+                <div class="poem-stanza" id="poem-stanza-4"></div>
+                <button id="continue-to-gift">Continue to Your Gift</button>
+            </div>
+        </div>
+
+        <!-- Phase 4: Gift Reveal -->
+        <div id="gift-reveal" class="screen hidden">
+            <div class="gift-background"></div>
+            <div class="gift-content">
+                <div class="gift-icon">🎁</div>
+                <h2>One More Thing...</h2>
+                <p id="gift-message">To celebrate the incredible person you are, I wanted to give you something special</p>
+                <div class="gift-description">
+                    <h3>Your Gift</h3>
+                    <p>Head to the provision store opposite your street - I've arranged for them to have some sweet biscuits waiting for you.</p>
+                    <p>Just tell them it's for Sophia's birthday.</p>
+                </div>
+                <div class="delivery-info">
+                    <p>The store attendant will have everything ready for you</p>
+                </div>
+                <div class="final-blessing">
+                    <p>"The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you..." - Numbers 6:24-25</p>
+                </div>
+                <div class="final-message">
+                    <p>Thank you for being you, and for sharing your light with the world.</p>
+                    <p class="signature">- Someone who notices</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Firebase Configuration - Using your existing Firebase project
+        const firebaseConfig = {
+            apiKey: "AIzaSyCuCuB3ut7VtgXT8wjCbkoa6d-mCUtn0v8",
+            authDomain: "intelbot-pro.firebaseapp.com",
+            databaseURL: "https://intelbot-pro-default-rtdb.firebaseio.com",
+            projectId: "intelbot-pro",
+            storageBucket: "intelbot-pro.firebasestorage.app",
+            messagingSenderId: "965416048215",
+            appId: "1:965416048215:web:e6f4672239bdcb314db512",
+            measurementId: "G-F00FKNVMRT"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Experience Data
+        const experienceData = {
+            qualities: {
+                listening: {
+                    title: "How You Truly Listen",
+                    description: "When people talk to you, I notice you don't just wait for your turn to speak. You make them feel like their words matter. I've seen how you remember small details people share weeks later.",
+                    position: { x: 25, y: 30 }
+                },
+                zeal: {
+                    title: "Your Passion for Serving",
+                    description: "The energy you bring to serving at church isn't just duty - it's genuine joy that I've observed. Whether it's setting up chairs or leading prayer, you do it with your whole heart.",
+                    position: { x: 70, y: 20 }
+                },
+                leadership: {
+                    title: "Grace Under Pressure",
+                    description: "I've watched you handle stressful situations that would make most people panic. You stay calm, think clearly, and somehow make everyone around you feel more capable too.",
+                    position: { x: 15, y: 60 }
+                },
+                warmth: {
+                    title: "Your Calm in Stormy Moments",
+                    description: "When others get frustrated or angry, I've noticed you have this amazing ability to respond with warmth instead of heat. You de-escalate tension just by being you.",
+                    position: { x: 80, y: 45 }
+                },
+                strength: {
+                    title: "Quiet Strength",
+                    description: "From what I've observed, you carry yourself with this unshakable strength that doesn't need to be loud to be powerful. People naturally look to you when they need grounding.",
+                    position: { x: 35, y: 75 }
+                },
+                compassion: {
+                    title: "Seeing What Others Miss",
+                    description: "I've noticed you pick up on when someone's having a hard day before they even say anything. That intuition you have for people's unspoken needs is really special to witness.",
+                    position: { x: 65, y: 65 }
+                },
+                dedication: {
+                    title: "Reliable Through and Through",
+                    description: "When you commit to something, I've seen that people know it's as good as done. Your consistency in small things shows incredible character in big things.",
+                    position: { x: 50, y: 35 }
+                },
+                positivity: {
+                    title: "Finding Light in Dark Places",
+                    description: "I've observed you have this gift for seeing possibilities where others see problems. Your optimism isn't naive - it's courageous and inspiring to watch.",
+                    position: { x: 20, y: 45 }
+                },
+                patience: {
+                    title: "Endless Patience with People",
+                    description: "Whether it's explaining something multiple times or dealing with difficult personalities, I've noticed your patience seems to have no bottom. It's a superpower I admire.",
+                    position: { x: 75, y: 75 }
+                },
+                presence: {
+                    title: "Making Moments Matter",
+                    description: "When you're with someone, I see that you're really with them. No distractions, no divided attention. You make people feel like they're the most important person in the room.",
+                    position: { x: 40, y: 25 }
+                },
+                integrity: {
+                    title: "Doing Right When No One's Watching",
+                    description: "I've observed you make the same choices whether people are around or not. That consistency between your public and private self is rare and beautiful to see.",
+                    position: { x: 60, y: 50 }
+                },
+                light: {
+                    title: "The Light You Carry",
+                    description: "There's a genuine warmth about you that I've noticed makes spaces feel brighter. People are naturally drawn to your energy without you even trying.",
+                    position: { x: 45, y: 55 }
+                }
+            },
+            wishes: [
+                {
+                    text: "I hope this year brings you moments that take your breath away with their beauty and meaning",
+                    verse: "Jeremiah 29:11 - 'For I know the plans I have for you, declares the Lord, plans for welfare and not for evil, to give you a future and a hope.'"
+                },
+                {
+                    text: "May you continue to inspire everyone around you just by being authentically, wonderfully you",
+                    verse: "Psalm 139:14 - 'I praise you, for I am fearfully and wonderfully made. Wonderful are your works; my soul knows it very well.'"
+                },
+                {
+                    text: "Wishing you joy that matches the incredible joy you bring to others through your presence",
+                    verse: "Psalm 16:11 - 'You make known to me the path of life; in your presence there is fullness of joy; at your right hand are pleasures forevermore.'"
+                },
+                {
+                    text: "May your faith be the anchor that grounds you and the sail that moves you forward into beautiful new seasons",
+                    verse: "Hebrews 6:19 - 'We have this as a sure and steadfast anchor of the soul, a hope that enters into the inner place behind the curtain.'"
+                },
+                {
+                    text: "I hope you receive back even a fraction of the kindness you so freely give to everyone around you",
+                    verse: "Luke 6:38 - 'Give, and it will be given to you. Good measure, pressed down, shaken together, running over, will be put into your lap.'"
+                },
+                {
+                    text: "May this year help you see yourself the way others see you - as someone truly special and deeply valued",
+                    verse: "1 Peter 2:9 - 'But you are a chosen race, a royal priesthood, a holy nation, a people for his own possession...'"
+                }
+            ],
+            poem: {
+                title: "The Unspoken Foundation",
+                stanzas: [
+                    [
+                        "I met you where the earthly and divine",
+                        "Are woven into worship, song, and prayer.",
+                        "And in that space, a quiet, solid line",
+                        "Was drawn, a purpose I was made to bear."
+                    ],
+                    [
+                        "But doctrine holds my tongue, a righteous chain,",
+                        "So I must turn and seek my calling first,",
+                        "To build a life with foundation and with grain,",
+                        "Lest it be judged as hollow, and accursed.",
+                        "",
+                        "I discipline my mind, I grasp my task,",
+                        "I focus on the path I'm meant to tread,",
+                        "And lay aside each thought I'm meant to mask—",
+                        "Yet you appear, unbidden, in my head."
+                    ],
+                    [
+                        "You are the quiet strength within the stone,",
+                        "The constant, steady rhythm I have known.",
+                        "",
+                        "You color in the margins of my text,",
+                        "You are the resonance behind the psalm,",
+                        "The unexpected, yet enduring, calm",
+                        "That settles on my spirit, perplexed."
+                    ],
+                    [
+                        "I cannot offer just a fleeting thing,",
+                        "A structure built for moments, sweet but vain.",
+                        "I'm building an ark, waiting for the rain",
+                        "To justify the offering I bring.",
+                        "",
+                        "So till that day my purpose is complete,",
+                        "And I can stand and say my work is true,",
+                        "This bond must be a fortress, strong and new—",
+                        "Not a distraction, but its future seat.",
+                        "",
+                        "And though my lips are sealed, my purpose clear,",
+                        "Know that you are the vision I hold dear."
+                    ]
+                ]
+            }
+        };
+
+        // Global State
+        let discoveredQualities = new Set();
+        let revealedWishes = new Set();
+
+        // DOM Elements
+        const loadingScreen = document.getElementById('loading-screen');
+        const mainContainer = document.getElementById('main-container');
+        const starsContainer = document.getElementById('stars-container');
+        const qualityModal = document.getElementById('quality-modal');
+        const wishModal = document.getElementById('wish-modal');
+        const wishesContainer = document.getElementById('wishes-container');
+        const progressText = document.getElementById('progress-text');
+        const wishesCount = document.getElementById('wishes-count');
+        const qualityCompletion = document.getElementById('quality-completion');
+        const wishesCompletion = document.getElementById('wishes-completion');
+
+        // Initialize the experience
+        function initExperience() {
+            createQualityConstellation();
+            createWishesConstellation();
+            setupEventListeners();
+            loadProgress(); // Load saved progress from Firebase
+            
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+                mainContainer.classList.remove('hidden');
+                showScreen('quality-constellation');
+            }, 2000);
+        }
+
+        // Create Quality Constellation
+        function createQualityConstellation() {
+            starsContainer.innerHTML = '';
+            
+            Object.entries(experienceData.qualities).forEach(([qualityKey, quality]) => {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = `${quality.position.x}%`;
+                star.style.top = `${quality.position.y}%`;
+                star.setAttribute('data-quality', qualityKey);
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                
+                // If already discovered, mark it as such
+                if (discoveredQualities.has(qualityKey)) {
+                    star.classList.add('discovered');
+                }
+                
+                star.addEventListener('click', () => revealQuality(qualityKey));
+                starsContainer.appendChild(star);
+            });
+            
+            updateProgress();
+        }
+
+        // Create Wishes Constellation
+        function createWishesConstellation() {
+            wishesContainer.innerHTML = '';
+            
+            experienceData.wishes.forEach((wish, index) => {
+                const wishStar = document.createElement('div');
+                wishStar.className = 'wish-star';
+                wishStar.innerHTML = '✨';
+                wishStar.setAttribute('data-wish-index', index);
+                wishStar.style.animationDelay = `${index * 0.5}s`;
+                
+                // If already revealed, mark it as such
+                if (revealedWishes.has(index)) {
+                    wishStar.classList.add('revealed');
+                    wishStar.innerHTML = '🌟';
+                }
+                
+                wishStar.addEventListener('click', () => revealWish(index));
+                wishesContainer.appendChild(wishStar);
+            });
+        }
+
+        // Reveal Quality
+        function revealQuality(qualityKey) {
+            const quality = experienceData.qualities[qualityKey];
+            const star = document.querySelector(`[data-quality="${qualityKey}"]`);
+            
+            discoveredQualities.add(qualityKey);
+            star.classList.add('discovered');
+            
+            document.getElementById('quality-title').textContent = quality.title;
+            document.getElementById('quality-description').textContent = quality.description;
+            qualityModal.classList.remove('hidden');
+            
+            updateProgress();
+            saveProgress(); // Save to Firebase
+            
+            // Auto-progress to next phase when all qualities are discovered
+            if (discoveredQualities.size === Object.keys(experienceData.qualities).length) {
+                qualityCompletion.classList.remove('hidden');
+                setTimeout(() => {
+                    showScreen('wishes-constellation');
+                }, 2000);
+            }
+        }
+
+        // Reveal Wish
+        function revealWish(wishIndex) {
+            const wishStar = document.querySelector(`[data-wish-index="${wishIndex}"]`);
+            const wish = experienceData.wishes[wishIndex];
+            
+            revealedWishes.add(wishIndex);
+            wishStar.classList.add('revealed');
+            wishStar.innerHTML = '🌟';
+            
+            document.getElementById('wish-text').textContent = wish.text;
+            document.getElementById('wish-verse').textContent = wish.verse;
+            wishModal.classList.remove('hidden');
+            
+            updateWishesCount();
+            saveProgress(); // Save to Firebase
+            
+            // Auto-progress to poem when all wishes are revealed
+            if (revealedWishes.size === experienceData.wishes.length) {
+                wishesCompletion.classList.remove('hidden');
+                setTimeout(() => {
+                    revealPoem();
+                }, 2000);
+            }
+        }
+
+        // Reveal Poem
+        function revealPoem() {
+            showScreen('poem-reveal');
+            
+            experienceData.poem.stanzas.forEach((stanza, stanzaIndex) => {
+                const stanzaElement = document.getElementById(`poem-stanza-${stanzaIndex + 1}`);
+                stanzaElement.innerHTML = '';
+                
+                stanza.forEach((line, lineIndex) => {
+                    const lineElement = document.createElement('div');
+                    lineElement.className = 'poem-line';
+                    lineElement.textContent = line;
+                    lineElement.style.animationDelay = `${(stanzaIndex * 2 + lineIndex) * 0.5}s`;
+                    stanzaElement.appendChild(lineElement);
+                });
+            });
+        }
+
+        // Update Progress
+        function updateProgress() {
+            progressText.textContent = `${discoveredQualities.size}/${Object.keys(experienceData.qualities).length} qualities discovered`;
+        }
+
+        function updateWishesCount() {
+            wishesCount.textContent = `${revealedWishes.size}/${experienceData.wishes.length} wishes revealed`;
+        }
+
+        // Show Specific Screen
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+                screen.classList.add('hidden');
+            });
+            
+            const targetScreen = document.getElementById(screenId);
+            targetScreen.classList.remove('hidden');
+            targetScreen.classList.add('active');
+        }
+
+        // Save progress to Firebase
+        function saveProgress() {
+            const progressRef = database.ref('birthdayProgress/sophia');
+            progressRef.set({
+                qualities: Array.from(discoveredQualities),
+                wishes: Array.from(revealedWishes),
+                lastUpdated: firebase.database.ServerValue.TIMESTAMP
+            }).catch((error) => {
+                console.log('Firebase save error:', error);
+            });
+        }
+
+        // Load progress from Firebase
+        function loadProgress() {
+            const progressRef = database.ref('birthdayProgress/sophia');
+            progressRef.once('value').then((snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    discoveredQualities = new Set(data.qualities || []);
+                    revealedWishes = new Set(data.wishes || []);
+                    updateProgress();
+                    updateWishesCount();
+                    
+                    // If all qualities are already discovered, go to wishes
+                    if (discoveredQualities.size === Object.keys(experienceData.qualities).length) {
+                        showScreen('wishes-constellation');
+                    }
+                    
+                    // If all wishes are already revealed, go to poem
+                    if (revealedWishes.size === experienceData.wishes.length) {
+                        revealPoem();
+                    }
+                }
+            }).catch((error) => {
+                console.log('Firebase load error:', error);
+            });
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Quality modal events
+            document.querySelector('.close-btn').addEventListener('click', () => {
+                qualityModal.classList.add('hidden');
+            });
+            
+            document.getElementById('next-quality').addEventListener('click', () => {
+                qualityModal.classList.add('hidden');
+            });
+            
+            // Wish modal events
+            document.querySelector('.wish-close').addEventListener('click', () => {
+                wishModal.classList.add('hidden');
+            });
+            
+            document.getElementById('next-wish').addEventListener('click', () => {
+                wishModal.classList.add('hidden');
+            });
+            
+            // Poem continue button
+            document.getElementById('continue-to-gift').addEventListener('click', () => {
+                showScreen('gift-reveal');
+            });
+            
+            // Close modals when clicking background
+            [qualityModal, wishModal].forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.add('hidden');
+                    }
+                });
+            });
+        }
+
+        // Initialize when page loads
+        window.addEventListener('load', initExperience);
+    </script>
+</body>
+</html>
