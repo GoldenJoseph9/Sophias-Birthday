@@ -83,7 +83,7 @@
         }
 
         /* Constellation Background */
-        .constellation-background, .wishes-background, .gift-background, .poem-background {
+        .constellation-background, .wishes-background, .invitation-background, .poem-background {
             position: absolute;
             top: 0;
             left: 0;
@@ -377,7 +377,7 @@
             color: #ffeb3b;
         }
 
-        /* Poem Section */
+        /* Poem Section - FIXED FOR MOBILE */
         .poem-content {
             position: absolute;
             top: 50%;
@@ -386,19 +386,21 @@
             text-align: center;
             max-width: 600px;
             width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
             z-index: 10;
-            padding: 2rem;
+            padding: 1.5rem;
         }
 
         .poem-title {
             font-size: 2rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             color: #ffeb3b;
             font-weight: 300;
         }
 
         .poem-stanza {
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             line-height: 1.8;
             font-size: 1.1rem;
         }
@@ -413,8 +415,8 @@
             to { opacity: 1; }
         }
 
-        /* Gift Reveal */
-        .gift-content {
+        /* Invitation Section - FIXED FOR MOBILE */
+        .invitation-content {
             position: absolute;
             top: 50%;
             left: 50%;
@@ -422,52 +424,56 @@
             text-align: center;
             max-width: 600px;
             width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
             z-index: 10;
+            padding: 1rem;
         }
 
-        .gift-icon {
+        .invitation-icon {
             font-size: 4rem;
-            margin-bottom: 2rem;
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-30px); }
-            60% { transform: translateY(-15px); }
-        }
-
-        .gift-content h2 {
-            font-size: 2.5rem;
             margin-bottom: 1.5rem;
+            animation: gentlePulse 3s infinite ease-in-out;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+
+        .invitation-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
             font-weight: 300;
         }
 
-        .gift-description {
+        .invitation-description {
             background: rgba(255, 255, 255, 0.1);
             padding: 1.5rem;
             border-radius: 15px;
-            margin: 2rem 0;
+            margin: 1.5rem 0;
             backdrop-filter: blur(10px);
+            line-height: 1.6;
         }
 
-        .gift-description h3 {
+        .invitation-description h3 {
             color: #ffeb3b;
             margin-bottom: 1rem;
             font-size: 1.5rem;
         }
 
-        .delivery-info {
+        .no-pressure {
             background: rgba(255, 235, 59, 0.1);
             padding: 1rem;
             border-radius: 10px;
-            margin: 1.5rem 0;
+            margin: 1rem 0;
             border-left: 4px solid #ffeb3b;
+            font-style: italic;
         }
 
         .final-message {
-            margin-top: 2rem;
-            padding-top: 2rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
             border-top: 1px solid rgba(255, 255, 255, 0.2);
         }
 
@@ -481,7 +487,7 @@
             background: rgba(144, 202, 249, 0.1);
             padding: 1rem;
             border-radius: 10px;
-            margin: 1.5rem 0;
+            margin: 1rem 0;
             border-left: 4px solid #90caf9;
         }
 
@@ -519,14 +525,17 @@
             
             .poem-content {
                 padding: 1rem;
+                max-height: 80vh;
             }
             
             .poem-title {
                 font-size: 1.5rem;
+                margin-bottom: 1rem;
             }
             
             .poem-stanza {
                 font-size: 1rem;
+                margin-bottom: 1rem;
             }
             
             .wishes-header {
@@ -535,6 +544,63 @@
             
             .wishes-container {
                 top: 22%;
+            }
+            
+            .invitation-content {
+                padding: 0.5rem;
+                max-height: 85vh;
+            }
+            
+            .invitation-content h2 {
+                font-size: 2rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .invitation-icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+            
+            .invitation-description {
+                padding: 1rem;
+                margin: 1rem 0;
+            }
+            
+            .invitation-description h3 {
+                font-size: 1.3rem;
+            }
+            
+            .no-pressure, .final-blessing {
+                padding: 0.8rem;
+                margin: 0.8rem 0;
+            }
+            
+            .final-message {
+                margin-top: 1rem;
+                padding-top: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .poem-content {
+                padding: 0.5rem;
+                max-height: 75vh;
+            }
+            
+            .poem-stanza {
+                font-size: 0.9rem;
+            }
+            
+            .invitation-content {
+                max-height: 80vh;
+            }
+            
+            .invitation-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .invitation-description h3 {
+                font-size: 1.2rem;
             }
         }
     </style>
@@ -624,31 +690,33 @@
                 <div class="poem-stanza" id="poem-stanza-2"></div>
                 <div class="poem-stanza" id="poem-stanza-3"></div>
                 <div class="poem-stanza" id="poem-stanza-4"></div>
-                <button id="continue-to-gift">Continue to Your Gift</button>
+                <button id="continue-to-invitation">Continue</button>
             </div>
         </div>
 
-        <!-- Phase 4: Gift Reveal -->
-        <div id="gift-reveal" class="screen hidden">
-            <div class="gift-background"></div>
-            <div class="gift-content">
-                <div class="gift-icon">🎁</div>
-                <h2>One More Thing...</h2>
-                <p id="gift-message">To celebrate the incredible person you are, I wanted to give you something special</p>
-                <div class="gift-description">
-                    <h3>Your Gift</h3>
-                    <p>Head to the provision store opposite your street - I've arranged for them to have some sweet biscuits waiting for you.</p>
-                    <p>Just tell them it's for Sophia's birthday.</p>
+        <!-- Phase 4: Invitation -->
+        <div id="invitation-reveal" class="screen hidden">
+            <div class="invitation-background"></div>
+            <div class="invitation-content">
+                <div class="invitation-icon">💌</div>
+                <h2>The Only Gift I'd Like to Give</h2>
+                <p>This was my way of telling you what I've noticed and how I feel.</p>
+                
+                <div class="invitation-description">
+                    <h3>Before you eventually leave to Abuja...</h3>
+                    <p>I would genuinely love the chance to take you out for a meal or a walk, if you're cool with that...text me.</p>
                 </div>
-                <div class="delivery-info">
-                    <p>The store attendant will have everything ready for you</p>
+                
+                <div class="no-pressure">
+                    <p>No pressure, no expectations. Just a simple conversation.</p>
                 </div>
+                
                 <div class="final-blessing">
                     <p>"The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you..." - Numbers 6:24-25</p>
                 </div>
+                
                 <div class="final-message">
-                    <p>Thank you for being you, and for sharing your light with the world.</p>
-                    <p class="signature">- Someone who notices</p>
+                    <p class="signature"> -Someone who notices</p>
                 </div>
             </div>
         </div>
@@ -1031,8 +1099,8 @@
             });
             
             // Poem continue button
-            document.getElementById('continue-to-gift').addEventListener('click', () => {
-                showScreen('gift-reveal');
+            document.getElementById('continue-to-invitation').addEventListener('click', () => {
+                showScreen('invitation-reveal');
             });
             
             // Close modals when clicking background
